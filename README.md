@@ -14,8 +14,16 @@ A lightweight, cross-platform Snake game written in Zig. Play directly in your t
 
 ## 🛠️ Requirements
 
-- [Zig](https://ziglang.org/) compiler
+### To play
+
 - Linux terminal or Windows console
+- No Zig compiler is needed when using a prebuilt release binary.
+
+Download the build for your operating system from [GitHub Releases](https://github.com/Sefa177/zigsnake/releases).
+
+### To build from source
+
+- [Zig](https://ziglang.org/) compiler
 
 ## 🚀 Build
 
