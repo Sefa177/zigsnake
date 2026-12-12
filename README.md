@@ -76,4 +76,4 @@ v0.3.0 — Color Edition
 
 📄 License
 
-MIT LICENSE
+MIT License
