@@ -1,79 +1,80 @@
-🐍 ZigSnake
+# 🐍 ZigSnake
 
-A lightweight Snake game written in Zig, playable directly in your Linux terminal.
-✨ Features
+A lightweight, cross-platform Snake game written in Zig. Play directly in your terminal on Linux or Windows.
 
-    WASD controls
+## ✨ Features
 
-    Arrow key support
+- WASD controls
+- Arrow key support
+- Random food spawning
+- Score tracking
+- Increasing difficulty as your score grows
+- Colored terminal interface
+- Restart after Game Over
 
-    Random food spawning
+## 🛠️ Requirements
 
-    Score tracking
+- [Zig](https://ziglang.org/) compiler
+- Linux terminal or Windows console
 
-    Increasing difficulty as your score grows
-
-    Colored terminal interface
-
-    Restart after Game Over
-
-🛠️ Requirements
-
-    Linux
-
-    Zig compiler
-
-    A terminal that supports ANSI escape sequences
-
-🚀 Build
+## 🚀 Build
 
 Clone the repository:
 
+```bash
 git clone https://github.com/Sefa177/zigsnake.git
 cd zigsnake
+```
+
+### Linux
 
 Compile:
 
-zig build-exe src/main.zig -O ReleaseFast -lc -femit-bin=zigsnake
+```bash
+zig build-exe src/main.zig -O ReleaseFast -lc -femit-bin=zigsnake-linux-x86_64
+```
 
 Run:
 
-./zigsnake
+```bash
+./zigsnake-linux-x86_64
+```
 
-🎮 Controls
+### Windows
 
-Key
+Compile from Windows or cross-compile from Linux:
 
-Action
+```bash
+zig build-exe src/main.zig -O ReleaseFast -target x86_64-windows-gnu -lc -femit-bin=zigsnake-windows-x86_64.exe
+```
 
-W / ↑
+Run the executable in a Windows console.
 
-Move up
+### Running the Windows build with Wine
 
-A / ←
+Use `wineconsole` to provide a Windows console:
 
-Move left
+```bash
+wineconsole ./zigsnake-windows-x86_64.exe
+```
 
-S / ↓
+The regular `wine` command may not provide the console behavior this game expects.
 
-Move down
+## 🎮 Controls
 
-D / →
+| Key | Action |
+|---|---|
+| W / ↑ | Move up |
+| A / ← | Move left |
+| S / ↓ | Move down |
+| D / → | Move right |
+| R | Restart after Game Over |
+| Q | Quit |
 
-Move right
+## 📦 Version
 
-R
+v0.3.0 — Cross-platform console edition
 
-Restart after Game Over
-
-Q
-
-Quit after Game Over
-
-📦 Version
-
-v0.3.0 — Color Edition
-
-📄 License
+## 📄 License
 
 MIT License
