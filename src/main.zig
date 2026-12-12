@@ -1,9 +1,6 @@
-
+const platform = @import("platform.zig");
 const std = @import("std");
 
-extern "c" fn system(command: [*:0]const u8) c_int;
-extern "c" fn read(fd: c_int, buffer: [*]u8, count: usize) isize;
-extern "c" fn usleep(usec: c_uint) c_int;
 extern "c" fn rand() c_int;
 extern "c" fn srand(seed: c_uint) void;
 extern "c" fn time(timer: ?*i64) i64;
@@ -106,15 +103,10 @@ fn render(snake: *const [MAX_SNAKE]Point, length: usize, food: Point, score: usi
 }
 
 pub fn main() void {
-    _ = system("stty -echo -icanon min 0 time 0");
+    platform.initTerminal();
+    defer platform.restoreTerminal();
 
-    defer {
-        _ = system("stty sane");
-        std.debug.print("\x1b[?25h{s}\n", .{Color.reset});
-    }
-
-    _ = system("stty -ixon");
-    std.debug.print("\x1b[?25l", .{});
+    
 
     srand(@intCast(time(null)));
 
@@ -135,12 +127,8 @@ pub fn main() void {
         var running = true;
 
         while (running) {
-            var input: [3]u8 = undefined;
-
-            const bytes = read(0, input[0..1].ptr, 1);
-
-            if (bytes > 0) {
-                switch (input[0]) {
+            if (platform.readKey()) |key| {
+                switch (key) {
                     'w', 'W' => {
                         if (dy != 1) {
                             dx = 0;
@@ -166,40 +154,6 @@ pub fn main() void {
                         }
                     },
                     'q', 'Q' => running = false,
-                    27 => {
-                        _ = usleep(1000);
-                        if (read(0, input[0..2].ptr, 2) == 2) {
-                            if (input[1] == '[') {
-                                switch (input[2]) {
-                                    'A' => {
-                                        if (dy != 1) {
-                                            dx = 0;
-                                            dy = -1;
-                                        }
-                                    },
-                                    'B' => {
-                                        if (dy != -1) {
-                                            dx = 0;
-                                            dy = 1;
-                                        }
-                                    },
-                                    'C' => {
-                                        if (dx != -1) {
-                                            dx = 1;
-                                            dy = 0;
-                                        }
-                                    },
-                                    'D' => {
-                                        if (dx != 1) {
-                                            dx = -1;
-                                            dy = 0;
-                                        }
-                                    },
-                                    else => {},
-                                }
-                            }
-                        }
-                    },
                     else => {},
                 }
             }
@@ -258,7 +212,7 @@ pub fn main() void {
             const reduction: c_uint = @intCast(@min(score * 1000, 100000));
 const delay: c_uint = 150000 - reduction;
 
-            _ = usleep(delay);
+            platform.sleepMs(delay / 1000);
         }
 
         if (running) {
@@ -277,17 +231,15 @@ const delay: c_uint = 150000 - reduction;
         );
 
         while (true) {
-            var key: [1]u8 = undefined;
-
-            if (read(0, key[0..].ptr, 1) > 0) {
-                switch (key[0]) {
+            if (platform.readKey()) |pressed| {
+                switch (pressed) {
                     'r', 'R' => continue :game,
                     'q', 'Q' => break :game,
                     else => {},
                 }
             }
 
-            _ = usleep(10000);
+            platform.sleepMs(10);
         }
     }
 }
