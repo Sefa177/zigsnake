@@ -85,4 +85,4 @@ v0.3.0 — Cross-platform console edition
 
 ## 📄 License
 
-MIT License
+[MIT License](LICENSE)
